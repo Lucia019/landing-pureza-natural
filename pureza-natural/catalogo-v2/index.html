@@ -1179,7 +1179,13 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
 .tt-diam::before{left:0}.tt-diam::after{right:0}
 .tt-diam b{display:block;padding-top:7px;white-space:nowrap;font:700 clamp(11px,3.3cqw,14px) var(--body);color:var(--ink)}
 .tt-info{padding:36px 34px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;justify-content:center;min-width:0}
-.tt-nuevo{font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#a8450a;background:#fdeee3;border-radius:999px;padding:8px 14px}
+.tt-nuevo{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;font:800 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(120deg,#d4540c,#f26b21);border-radius:999px;padding:10px 16px;animation:ttLlega 2.4s ease-out infinite}
+.tt-nuevo::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:ttPunto 1.2s ease-in-out infinite alternate}
+.tt-nuevo::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:ttBrillo 2.4s ease-in-out infinite}
+@keyframes ttLlega{0%{box-shadow:0 0 0 0 rgba(242,107,33,.55)}70%,100%{box-shadow:0 0 0 12px rgba(242,107,33,0)}}
+@keyframes ttPunto{from{opacity:.35;transform:scale(.75)}to{opacity:1;transform:scale(1.15)}}
+@keyframes ttBrillo{0%{left:-60%}55%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.tt-nuevo,.tt-nuevo::before,.tt-nuevo::after{animation:none}.tt-nuevo::after{display:none}}
 .tt-estrella .tt-tit{margin:0;font:600 clamp(28px,3.4vw,36px)/1.1 var(--display);color:var(--ink)}
 .tt-lema{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.55}
 .tt-ficha{width:100%;margin:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
