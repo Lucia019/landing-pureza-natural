@@ -1166,9 +1166,7 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
 .tt-marca{position:absolute;left:-4%;top:50%;transform:translateY(-50%) rotate(-90deg);font:800 92px var(--body);letter-spacing:.04em;color:rgba(255,255,255,.12);white-space:nowrap}
 .tt-nuevo{position:absolute;left:16px;top:16px;z-index:3;background:var(--tt-naranja);color:#14181A;font:800 12px var(--body);letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:8px 14px}
 .tt-botella{position:relative;z-index:2;height:430px;width:auto;filter:drop-shadow(0 26px 22px rgba(0,0,0,.42));animation:tt-flota 5s ease-in-out infinite}
-.tt-brillo{animation:tt-brillo 4.5s ease-in-out infinite}
 .tt-piso{position:absolute;bottom:34px;left:50%;width:170px;height:20px;margin-left:-85px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(9px);animation:tt-piso 5s ease-in-out infinite}
-.tt-provi{position:absolute;right:12px;bottom:10px;z-index:3;font-size:11px;color:#fff;opacity:.85}
 .tt-info{padding:40px 36px;display:flex;flex-direction:column;gap:20px;justify-content:center;min-width:0}
 .tt-kicker{margin:0;font:800 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--tt-naranja)}
 .tt-estrella .tt-tit{margin:0;font:700 40px/1.08 var(--display);color:#fff}
@@ -1182,9 +1180,8 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
 .tt-boton{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--tt-naranja);color:#14181A;font:800 16px var(--body);text-decoration:none;padding:16px 28px;min-height:52px}
 @keyframes tt-flota{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(2deg)}}
 @keyframes tt-piso{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.78);opacity:.65}}
-@keyframes tt-brillo{0%,55%{transform:translateX(-90px)}100%{transform:translateX(130px)}}
 @media(max-width:760px){.tt-estrella{grid-template-columns:1fr}.tt-escena{min-height:450px;padding-top:34px}.tt-botella{height:330px}.tt-info{padding:26px 20px}.tt-estrella .tt-tit{font-size:32px}.tt-compra .tt-boton{width:100%}}
-@media(prefers-reduced-motion:reduce){.tt-botella,.tt-brillo,.tt-piso{animation:none}}
+@media(prefers-reduced-motion:reduce){.tt-botella,.tt-piso{animation:none}}
 </style>
 
 <header class="top">
@@ -1394,22 +1391,8 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
   <div class="tt-escena">
     <span class="tt-nuevo">Recién llegado</span>
     <span class="tt-marca" aria-hidden="true">TRUPER</span>
-    <svg class="tt-botella" viewBox="0 0 140 470" role="img" aria-label="Ilustración del termo negro">
-      <defs>
-        <linearGradient id="tt-c" x1="0" x2="1"><stop offset="0" stop-color="#050606"/><stop offset=".28" stop-color="#3A4042"/><stop offset=".48" stop-color="#17191A"/><stop offset="1" stop-color="#050505"/></linearGradient>
-        <clipPath id="tt-k"><rect x="22" y="86" width="96" height="372" rx="18"/></clipPath>
-      </defs>
-      <path d="M104 34c28 0 30 52 6 58" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/>
-      <rect x="48" y="6" width="44" height="30" rx="8" fill="url(#tt-c)"/>
-      <rect x="30" y="32" width="80" height="48" rx="12" fill="url(#tt-c)"/>
-      <rect x="36" y="76" width="68" height="14" fill="#262A2B"/>
-      <rect x="22" y="86" width="96" height="372" rx="18" fill="url(#tt-c)"/>
-      <rect x="20" y="402" width="100" height="58" rx="16" fill="#0C0D0D"/>
-      <text transform="translate(84 356) rotate(-90)" font-family="Plus Jakarta Sans,Arial" font-weight="800" font-size="34" letter-spacing="2" fill="#F26A1B">TRUPER</text>
-      <g clip-path="url(#tt-k)"><rect class="tt-brillo" x="40" y="60" width="12" height="430" fill="#fff" opacity=".16" transform="skewX(-8)"/></g>
-    </svg>
+    <img class="tt-botella" src="fotos/termo-truper-negro.webp" alt="Termo Truper negro en acero inoxidable" width="306" height="900" loading="lazy">
     <span class="tt-piso" aria-hidden="true"></span>
-    <span class="tt-provi">Imagen ilustrativa</span>
   </div>
   <div class="tt-info">
     <p class="tt-kicker">Termo Truper · negro</p>
@@ -2015,7 +1998,7 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
     box.hidden=!l.length||sinSug;
     box.innerHTML=box.hidden?"":'<div class="sug-top"><div><h4>¿Quieres complementar tu compra?</h4><p>Es opcional.</p></div><button type="button" class="sug-no">No, gracias</button></div><ul>'+l.map(function(k){var th=thumb(k);return '<li'+(SUG_TOP[k]?' class="sug-top-ven"':'')+'><div class="sug-img">'+(th?'<img src="'+th+'" alt="" loading="lazy">':'')+(SUG_TOP[k]?'<em>'+SUG_TOP[k]+'</em>':'')+'</div><b>'+esc(D[k].n)+'</b><span>'+cop(price(k))+'</span><button type="button" data-add="'+k+'" aria-label="Agregar '+esc(D[k].n)+'">Agregar</button></li>';}).join("")+'</ul>';
   }
-  function thumb(id){if(id==="t-truper"){var v=document.querySelector(".tt-botella");return v?"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(v)):"";}var i=document.querySelector('.card[data-id="'+id+'"] .pic img');return i?i.src:"";}
+  function thumb(id){if(id==="t-truper"){var v=document.querySelector(".tt-botella");return v?v.src:"";}var i=document.querySelector('.card[data-id="'+id+'"] .pic img');return i?i.src:"";}
   function render(){
     var ids=Object.keys(cart),n=count(),tot=0,pend=false;
     badge.hidden=!n;badge.textContent=n;fab.setAttribute("aria-label","Abrir carrito, "+n+" productos");
@@ -2991,7 +2974,7 @@ function enviarRegistro(datos){
   .cartd .cart-foot .cart-clear { min-height: 0; padding: 2px; font-size: 12px; justify-self: center; }
 }
 /* sugerencia del termo en el pedido */
-.cartd .ci-img img[src^="data:image/svg"], .sug-img img[src^="data:image/svg"] { object-fit: contain; padding: 6px 6px 22px; box-sizing: border-box; background: radial-gradient(circle at 50% 45%, #fff3e8, #f8d2b4 75%); }
+.cartd .ci-img img[src$="termo-truper-negro.webp"], .sug-img img[src$="termo-truper-negro.webp"] { object-fit: contain; padding: 6px 6px 22px; box-sizing: border-box; background: radial-gradient(circle at 50% 45%, #fff3e8, #f8d2b4 75%); }
 .sug .sug-top + ul { margin-top: 12px; }
 </style>
 <style>
