@@ -71,9 +71,9 @@
     if (pxOn) fbq('track', 'Lead', { origen: origen });
   }
 
-  /* Cualquier enlace a WhatsApp */
+  /* Cualquier enlace a WhatsApp (los botones "Comprar" no cuentan: abren la ventana de pedido) */
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="wa.me"], a.wa-link');
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
     if (a) lead('boton_whatsapp');
 
     /* Catálogo: agregar al pedido */
@@ -91,6 +91,12 @@
     return open0.apply(window, arguments);
   };
 
+  /* La lectura del blog también va a Meta, como evento personalizado */
+  function lectura(ga, params, px) {
+    medir(ga, params);
+    if (pxOn && page === 'blog') fbq('trackCustom', px, params);
+  }
+
   /* Cuánto lee la gente: 25, 50, 75 y 90 % de la página */
   var hitos = [25, 50, 75, 90], vistos = {};
   window.addEventListener('scroll', function () {
@@ -98,10 +104,10 @@
     if (h <= 0) return;
     var p = scrollY / h * 100;
     hitos.forEach(function (m) {
-      if (p >= m && !vistos[m]) { vistos[m] = 1; medir('scroll_profundo', { porcentaje: m, pagina: page }); }
+      if (p >= m && !vistos[m]) { vistos[m] = 1; lectura('scroll_profundo', { porcentaje: m, pagina: page }, 'LecturaBlog'); }
     });
   }, { passive: true });
 
   /* Visitas de calidad: 30 s con la pestaña abierta */
-  setTimeout(function () { medir('visita_30s', { pagina: page }); }, 30000);
+  setTimeout(function () { lectura('visita_30s', { pagina: page }, 'VisitaBlog30s'); }, 30000);
 })();

@@ -2040,9 +2040,7 @@ var PN_PROD = {content_ids:['purificador-vidrio-20l'], content_type:'product', c
     var vo = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ pnTrack('ViewContent', PN_PROD); vo.disconnect(); } }, {threshold:.15});
     vo.observe(pr);
   }
-  document.addEventListener('click', function(e){
-    if (e.target.closest('a.wa-q')) pnTrack('Contact', {content_name:'WhatsApp'});
-  });
+  /* Los clics a WhatsApp los mide assets/seguimiento.js (no repetirlos aquí) */
 })();
 
 /* ===== Aviso de cookies (se recuerda solo en este navegador) ===== */
@@ -2360,7 +2358,6 @@ function pnBocina(){
     var c=e.target.closest('.qchip'); if(!c) return;
     var nm=pnNombre(document.getElementById('qName').value), tema=c.textContent.trim(), q=c.getAttribute('data-t');
     try{ fetch(PN_HOOK,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'duda',nombre:nm||'(sin nombre)',celular:'',detalle:'Duda sobre: '+tema}),keepalive:true}).catch(function(){}); }catch(x){}
-    pnTrack('Lead', {content_name:'Duda: '+tema});
     window.open(waURL('Hola Pureza Natural'+(nm?', soy '+nm:'')+'. '+q),'_blank','noopener');
   });
 })();
