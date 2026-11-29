@@ -345,6 +345,36 @@ dialog.pol::backdrop { background: rgba(10,28,23,.62); }
 @media (prefers-reduced-motion: reduce) { .logo, .logo .ll { animation: none !important; } }
 
 /* Categorías del catálogo */
+.ayuda { margin: 0 0 18px; border: 1.5px solid var(--line); border-radius: 18px; background: #fff; }
+.ayuda summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; cursor: pointer; list-style: none; }
+.ayuda summary::-webkit-details-marker { display: none; }
+.ayuda summary b { display: block; font: 600 19px/1.25 var(--display); }
+.ayuda summary small { display: block; font-size: 13.5px; color: var(--ink-soft); }
+.ayuda summary i { flex: none; width: 10px; height: 10px; margin-right: 4px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s ease; }
+.ayuda[open] summary i { transform: rotate(225deg); }
+.ay-cuerpo { padding: 2px 18px 18px; }
+.ayuda fieldset { margin: 0 0 14px; padding: 0; border: 0; min-width: 0; }
+.ayuda legend { margin: 0 0 8px; padding: 0; font-weight: 700; font-size: 14.5px; }
+.ay-ops { display: flex; flex-wrap: wrap; gap: 8px; }
+.ay-ops label { position: relative; cursor: pointer; }
+.ay-ops input { position: absolute; opacity: 0; pointer-events: none; }
+.ay-ops span { display: block; padding: 10px 15px; border: 1.5px solid var(--line); border-radius: 999px; font: 700 14px/1.1 var(--body); }
+.ay-ops input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.ay-ops input:focus-visible + span { outline: 3px solid #f2c48d; outline-offset: 2px; }
+.ay-res:empty { display: none; }
+.ay-res p { margin: 0 0 12px; font-size: 14px; color: var(--ink-soft); }
+.ay-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; margin: 0 0 12px; }
+.ay-op { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 14px; }
+.ay-op img { width: 92px; height: 92px; object-fit: cover; border-radius: 10px; }
+.ay-op h4 { margin: 0; font: 700 14.5px/1.25 var(--body); }
+.ay-op small { display: block; margin: 2px 0; font-size: 12.5px; line-height: 1.35; color: var(--ink-soft); }
+.ay-op strong { display: block; margin: 0 0 6px; font: 600 18px var(--display); }
+.ay-op div > button { margin: 0 6px 0 0; padding: 8px 12px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 700 12.5px var(--body); cursor: pointer; }
+.ay-op div > button[data-add] { background: var(--ink); color: #fff; }
+.ay-res > a { display: inline-block; font-weight: 700; font-size: 14px; color: var(--wa); }
+.mas-acc { margin: 22px 0 0; text-align: center; }
+.mas-acc button { padding: 14px 24px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 700 14.5px var(--body); cursor: pointer; }
+.mas-acc button:hover { background: var(--ink); color: #fff; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
 .tab { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--white); color: var(--ink-soft); font: 700 14px/1 var(--body); padding: 11px 16px; border-radius: 999px; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
 .tab:hover { border-color: var(--teal); color: var(--ink); }
@@ -1338,6 +1368,14 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
 <section class="cat" id="catalogo">
   <span class="eyebrow">Catálogo AguaLogic</span>
   <h2>Nuestros productos</h2>
+  <details class="ayuda" id="ayuda">
+    <summary><span><b>¿Cuál es para ti?</b><small>Responde 2 preguntas y te mostramos opciones</small></span><i aria-hidden="true"></i></summary>
+    <div class="ay-cuerpo">
+      <fieldset><legend>¿Cuántas personas toman agua en tu casa?</legend><div class="ay-ops"><label><input type="radio" name="ay-p" value="1"><span>1 persona</span></label><label><input type="radio" name="ay-p" value="2"><span>2 personas</span></label><label><input type="radio" name="ay-p" value="3"><span>3 a 6</span></label><label><input type="radio" name="ay-p" value="m"><span>Más de 6 o negocio</span></label></div></fieldset>
+      <fieldset><legend>¿Cuánto quieres invertir?</legend><div class="ay-ops"><label><input type="radio" name="ay-v" value="300000"><span>Hasta $300.000</span></label><label><input type="radio" name="ay-v" value="600000"><span>Hasta $600.000</span></label><label><input type="radio" name="ay-v" value="800000"><span>Hasta $800.000</span></label><label><input type="radio" name="ay-v" value="0"><span>Sin tope</span></label></div></fieldset>
+      <div class="ay-res" id="ay-res" aria-live="polite"></div>
+    </div>
+  </details>
   <div class="filtros"><label class="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg><span class="sr-solo">Buscar productos</span><input type="search" id="buscar" placeholder="Buscar producto" autocomplete="off" enterkeyhint="search"></label><label class="orden"><span class="sr-solo">Ordenar productos</span><select id="orden"><option value="">Recomendados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option></select></label></div>
   <div class="tabs" role="tablist" aria-label="Categorías del catálogo">
     <button class="tab" type="button" role="tab" id="tab-todos" aria-controls="panel-res" aria-selected="false" tabindex="-1">Todos<span class="n">26</span></button>
@@ -1349,7 +1387,7 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
     <button class="tab" type="button" role="tab" id="tab-accesorios" aria-controls="panel-accesorios" aria-selected="false" tabindex="-1">Accesorios<span class="n">10</span></button>
   </div>
   <p class="hallados" id="hallados" role="status" hidden></p>
-  <div class="panel" role="tabpanel" id="panel-res" aria-labelledby="tab-todos" hidden><div class="grid" id="res-grid"></div></div>
+  <div class="panel" role="tabpanel" id="panel-res" aria-labelledby="tab-todos" hidden><div class="grid" id="res-grid"></div><div class="mas-acc" id="mas-acc" hidden><button type="button">Ver accesorios, repuestos y termos</button></div></div>
   <div class="panel" role="tabpanel" id="panel-vidrio" aria-labelledby="tab-vidrio">
   <div class="grid">
 <article class="card" data-id="v-verde"><div class="pic"><span class="masvendido"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>Más vendido</span><img src="fotos/purificador-agualogic-vidrio-verde-villavicencio.webp?v=3" alt="Purificador de vidrio verde con elemento de cerámica" loading="lazy" width="1000" height="1000"></div><div class="info"><h3><a href="purificador-vidrio-verde/">Purificador Vidrio Verde</a></h3><span class="cap">Capacidad <b>20 L</b></span><p class="d">Vidrio reciclado verde con el vaso de cerámica a la vista y tapa de acero.</p><div class="price">$810.000</div><div class="acts"><button type="button" class="btn-add" data-add="v-verde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.4l2.1 11h9.8l2-8H6.2"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>Agregar<span class="largo"> al carrito</span></button><button type="button" class="btn-ver" data-ver="v-verde">Ver medidas</button><a class="btn-wa" data-wa="Hola, quiero información de Purificador Vidrio Verde ($810.000)." target="_blank" rel="noopener" href="#">WhatsApp</a></div></div></article>
@@ -1847,11 +1885,13 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
     });
     lista.forEach(function (f) {
       var ok = palabras.every(function (w) { return f.texto.indexOf(w) > -1 || f.texto.indexOf(w.replace(/(es|s)$/, "")) > -1; });
+      if (!buscando && actual.id === "tab-todos" && f.casa.closest("#panel-accesorios")) ok = false;
       f.el.hidden = !ok; if (ok) n++;
       (junto ? res : f.casa).appendChild(f.el);
     });
     paneles.forEach(function (p) { p.hidden = p.id !== (junto ? "panel-res" : actual.getAttribute("aria-controls")); });
     hallados.hidden = !buscando;
+    document.getElementById("mas-acc").hidden = buscando || actual.id !== "tab-todos";
     if (buscando) hallados.textContent = n ? n + (n === 1 ? " producto encontrado" : " productos encontrados") : "No encontramos ese producto. Prueba con otra palabra, por ejemplo: vidrio, peltre o mesa.";
   }
   function pick(tab, focus) {
@@ -1883,6 +1923,44 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
   orden.addEventListener("keydown", function (e) { e.stopPropagation(); });
   orden.addEventListener("change", pintar);
   pick(document.getElementById("tab-todos"));
+
+  // Ayuda «¿Cuál es para ti?»: orientación según la guía por familia; precios y fotos salen de las tarjetas
+  document.querySelector("#mas-acc button").addEventListener("click", function () {
+    pick(document.getElementById("tab-accesorios"), true);
+    document.querySelector("#catalogo .tabs").scrollIntoView({ block: "center" });
+  });
+  (function () {
+    var caja = document.getElementById("ayuda"), sal = document.getElementById("ay-res");
+    var OPC = { "1": ["p-mini", "pl-20"], "2": ["p-blanco", "m-nat", "pl-20", "v-verde", "a-inox"], "3": ["p-blanco", "v-verde", "pl-20", "a-inox"] };
+    var NOTA = { "p-mini": "Pensado para 1 persona", "p-blanco": "Peltre, también en azul turquesa y negro jaspeado", "m-nat": "Cerámica a mano, recomendado para 2 personas", "pl-20": "Plástico libre de BPA", "v-verde": "Vidrio soplado a mano", "a-inox": "Acero inoxidable" };
+    function wa(texto, boton) { return '<a target="_blank" rel="noopener" href="https://wa.me/573053529366?text=' + encodeURIComponent(texto) + '">' + boton + "</a>"; }
+    function ficha(id) { return fichas.filter(function (f) { return f.el.getAttribute("data-id") === id; })[0]; }
+    function mostrar() {
+      var p = caja.querySelector('[name="ay-p"]:checked'), v = caja.querySelector('[name="ay-v"]:checked');
+      if (p && p.value === "m") { sal.innerHTML = "<p>Para más de 6 personas o un negocio, cuéntanos cuántos son y te decimos si conviene uno o más purificadores.</p>" + wa("Hola, somos más de 6 personas o es para un negocio. ¿Qué purificador me recomiendan?", "Escribir por WhatsApp →"); return; }
+      if (!p || !v) { sal.innerHTML = ""; return; }
+      var tope = +v.value || Infinity;
+      var todas = OPC[p.value].map(ficha).filter(function (f) { return f && !f.el.classList.contains("agotado"); });
+      var caben = todas.filter(function (f) { return f.precio <= tope; });
+      // para 1 persona, el de 20 L solo se ofrece si el mini no entra en el presupuesto
+      if (p.value === "1") caben = caben.slice(0, 1);
+      var aviso = "";
+      if (!caben.length) {
+        caben = [todas.slice().sort(function (a, b) { return a.precio - b.precio; })[0]];
+        aviso = "<p><b>Con ese presupuesto no tenemos opción.</b> Esta es la más económica para tu caso.</p>";
+      }
+      sal.innerHTML = aviso + '<div class="ay-lista">' + caben.slice(0, 3).map(function (f) {
+        var c = f.el, id = c.getAttribute("data-id"), img = c.querySelector(".pic img"), cap = c.querySelector(".cap b");
+        return '<article class="ay-op"><img src="' + img.getAttribute("src") + '" alt="" width="92" height="92"><div><h4>' + c.querySelector("h3").textContent + "</h4><small>" + (cap ? cap.textContent + " · " : "") + NOTA[id] + "</small><strong>" + c.querySelector(".price").textContent + '</strong><button type="button" data-add="' + id + '">Agregar</button><button type="button" data-ay="' + id + '">Ver medidas</button></div></article>';
+      }).join("") + "</div><p>Cuenta aproximada: unos 2 litros por persona al día entre agua, café, jugos y cocina; con calor o niños es más.</p>" + wa("Hola, quiero que me ayuden a escoger un purificador.", "¿Aún con dudas? Escríbenos →");
+    }
+    caja.addEventListener("change", mostrar);
+    caja.addEventListener("keydown", function (e) { e.stopPropagation(); });
+    sal.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ay]"); if (!b) return;
+      ficha(b.getAttribute("data-ay")).el.querySelector("[data-ver]").click();
+    });
+  })();
 
   go(0);
   if (reduce) pausar(true);
