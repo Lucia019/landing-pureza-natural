@@ -1,11 +1,12 @@
 /* Seguimiento de Pureza Natural: Google Analytics 4 + Meta Pixel.
-   Pega aquí tus dos códigos. Mientras digan PEGAR_..., no se carga nada. */
+   Un código que diga PEGAR_... no se carga. */
 (function () {
   'use strict';
-  var GA_ID = 'G-PEGAR_AQUI';      // Google Analytics 4: ID de medición (empieza por G-)
+  var GA_ID = 'G-PEGAR_AQUI';      // Google Analytics 4 directo: déjalo así, porque ya lo carga Tag Manager
   var PIXEL_ID = '1709415957558898';     // Meta: ID del píxel (solo números)
 
   var GTM_ID = 'GTM-TGFJLRQM';     // Google Tag Manager: ID del contenedor (empieza por GTM-)
+  var GA_EN_GTM = 'G-XDZP1Q41QQ';  // La propiedad de Analytics configurada en Tag Manager: a ella van los eventos
 
   var gaOn = /^G-[A-Z0-9]{6,}$/.test(GA_ID);
   var pxOn = /^\d{8,}$/.test(PIXEL_ID);
@@ -41,11 +42,22 @@
     fbq('track', 'PageView');
   }
 
-  var page = location.pathname.indexOf('catalogo') > -1 ? 'catalogo' : 'landing';
+  var ruta = location.pathname;
+  var page = ruta.indexOf('/blog/') > -1 ? 'blog' : ruta.indexOf('catalogo') > -1 ? 'catalogo' : 'landing';
+
+  var gaDestino = gaOn ? GA_ID : (gtmOn ? GA_EN_GTM : '');
+
+  /* Evento hacia Analytics. Tag Manager solo carga la propiedad: los eventos propios
+     llegan por gtag (no crees en Tag Manager etiquetas para ellos, se contarían doble). */
+  function medir(evento, params) {
+    var d = { event: evento }, g = { send_to: gaDestino };
+    for (var k in (params || {})) { d[k] = params[k]; g[k] = params[k]; }
+    if (gtmOn) window.dataLayer.push(d);
+    if (gaDestino) gtag('event', evento, g);
+  }
 
   function send(ga, name, params, px) {
-    if (gaOn) gtag('event', ga, params || {});
-    if (gtmOn) { var d = { event: ga }; for (var k in (params || {})) d[k] = params[k]; window.dataLayer.push(d); }
+    medir(ga, params);
     if (pxOn) fbq('track', px || name, params || {});
   }
 
@@ -86,10 +98,10 @@
     if (h <= 0) return;
     var p = scrollY / h * 100;
     hitos.forEach(function (m) {
-      if (p >= m && !vistos[m]) { vistos[m] = 1; if (gaOn) gtag('event', 'scroll_profundo', { porcentaje: m, pagina: page }); if (gtmOn) window.dataLayer.push({ event: 'scroll_profundo', porcentaje: m, pagina: page }); }
+      if (p >= m && !vistos[m]) { vistos[m] = 1; medir('scroll_profundo', { porcentaje: m, pagina: page }); }
     });
   }, { passive: true });
 
   /* Visitas de calidad: 30 s con la pestaña abierta */
-  setTimeout(function () { if (gaOn) gtag('event', 'visita_30s', { pagina: page }); if (gtmOn) window.dataLayer.push({ event: 'visita_30s', pagina: page }); }, 30000);
+  setTimeout(function () { medir('visita_30s', { pagina: page }); }, 30000);
 })();
