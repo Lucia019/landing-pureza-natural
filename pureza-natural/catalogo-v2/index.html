@@ -2009,11 +2009,10 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
   function count(){return Object.keys(cart).reduce(function(a,k){return a+cart[k];},0);}
   // bases, mesas, jarras y pocillos no se tienen en bodega: se solicitan
   var sinSug=false,verSug=false,recoNo=false;
-  var SUG_TOP={"t-truper":"Muy recomendado","b-base":"Más vendida"};
-  function esPurificador(id){return /^(v|p|a|m|pl)-/.test(id);}
+  var SUG_TOP={"t-truper":"Muy recomendado"};
   function sugerencias(ids){
     var box=document.getElementById("cart-sug"),t="t-truper";
-    var l=ids.length?[t].concat(ids.some(esPurificador)?["b-base"]:[]).filter(function(k){return D[k]&&!cart[k]&&!D[k].x;}):[];
+    var l=ids.length?[t].filter(function(k){return D[k]&&!cart[k]&&!D[k].x;}):[];
     box.hidden=!l.length||sinSug;
     box.innerHTML=box.hidden?"":'<div class="sug-top"><div><h4>¿Quieres complementar tu compra?</h4><p>Es opcional.</p></div><button type="button" class="sug-no">No, gracias</button></div><ul>'+l.map(function(k){var th=thumb(k);return '<li'+(SUG_TOP[k]?' class="sug-top-ven"':'')+'><div class="sug-img">'+(th?'<img src="'+th+'" alt="" loading="lazy">':'')+(SUG_TOP[k]?'<em>'+SUG_TOP[k]+'</em>':'')+'</div><b>'+esc(D[k].n)+'</b><span>'+cop(price(k))+'</span><button type="button" data-add="'+k+'" aria-label="Agregar '+esc(D[k].n)+'">Agregar</button></li>';}).join("")+'</ul>';
   }
@@ -2995,6 +2994,15 @@ function enviarRegistro(datos){
 /* sugerencia del termo en el pedido */
 .cartd .ci-img img[src$="termo-truper-negro.webp"], .sug-img img[src$="termo-truper-negro.webp"] { object-fit: contain; padding: 6px 6px 22px; box-sizing: border-box; background: #fff; }
 .sug .sug-top + ul { margin-top: 12px; }
+/* una sola sugerencia: tarjeta a lo ancho */
+.sug ul { overflow: visible; }
+.sug li { flex: 1 1 100%; display: grid; grid-template-columns: 100px minmax(0,1fr) auto; grid-template-rows: 1fr 1fr; column-gap: 12px; row-gap: 4px; align-items: center; }
+.sug li .sug-img { grid-row: 1 / 3; width: 100px; }
+.sug li b { grid-area: 1 / 2; align-self: end; font-size: 14px; }
+.sug li > span { grid-area: 2 / 2; align-self: start; font-size: 16px; }
+.sug li button { grid-area: 1 / 3 / 3 / 4; padding: 0 18px; min-height: 40px; }
+.sug li .sug-img img[src$="termo-truper-negro.webp"] { padding-bottom: 34px; }
+@media (max-width: 440px) { .sug li { grid-template-columns: 100px minmax(0,1fr); grid-template-rows: auto auto auto; } .sug li .sug-img { grid-row: 1 / 3; } .sug li button { grid-area: 3 / 1 / 4 / 3; margin-top: 6px; } }
 </style>
 <style>
 /* v20: parte superior más corta en celular, para que los productos aparezcan al empezar a bajar */
