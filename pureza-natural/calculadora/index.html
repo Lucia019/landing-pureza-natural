@@ -207,7 +207,7 @@
     <p class="dnote" id="pnote"></p>
   </section>
 
-  <a id="wa" class="cta" href="#" target="_blank" rel="noopener">Cotizar mi purificador</a>
+  <a id="wa" class="cta" href="#" target="_blank" rel="noopener">Elegir mi modelo por WhatsApp</a>
   <p class="micro">Se abre WhatsApp con tu resultado ya escrito.</p>
 
   <footer>Medimos las visitas con el píxel de Meta. <a href="../gasto-hormiga/tratamiento-de-datos.html" style="color:inherit">Política de datos</a><br>© Pureza Natural · Villavicencio, Meta</footer>
@@ -281,7 +281,7 @@ const CONFIG = {
       : 'Cálculo sin contar repuestos. No incluye aumentos de precio.';
 
     var msg = 'Hola, calculé mi gasto en botellones: ' + cop(month) + ' al mes y ' + cop(year) +
-              ' al año. Quiero cotizar el purificador por gravedad de ' + cop(CONFIG.PRECIO_PURIFICADOR) + '.';
+              ' al año. Quiero elegir mi modelo.';
     $('wa').href = 'https://wa.me/' + CONFIG.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
   }
 
