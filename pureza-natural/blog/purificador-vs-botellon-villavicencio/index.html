@@ -300,9 +300,9 @@ a[href*="wa.me"].btn-cta:active,.wa-float:active{transform:scale(.97)}
   </table></div>
 
   <h2 id="costo">¿Cuál sale más barato?</h2>
-  <p>Aquí está la verdad completa: <strong>no siempre gana el purificador en plata</strong>. Depende del precio que pagues por botellón. Calcula el tuyo:</p>
+  <p>Aquí está la verdad completa: <strong>no siempre gana el purificador en plata</strong>. Depende del precio que pagues por botellón. Calcula tu ejemplo (no es una promesa de ahorro):</p>
   <section class="calc" id="calc" aria-labelledby="calc-t">
-    <h3 id="calc-t">Calculadora de ahorro</h3>
+    <h3 id="calc-t">Calculadora de gasto en botellones</h3>
     <div class="calc-grid">
       <div class="field">
         <label for="c-bot">Botellones por semana <output id="o-bot">2</output></label>
@@ -334,7 +334,7 @@ a[href*="wa.me"].btn-cta:active,.wa-float:active{transform:scale(.97)}
       <div class="kpis">
         <div><small>Gastas hoy</small><b id="r-mes">–</b><span>al mes</span></div>
         <div><small>Se paga en</small><b id="r-pay">–</b><span id="r-pay-u"></span></div>
-        <div><small>Ahorro a 24 meses</small><b id="r-ah">–</b><span>sin contar el repuesto</span></div>
+        <div><small>Tu ejemplo a 24 meses</small><b id="r-ah">–</b><span>diferencia frente al purificador, sin contar el repuesto</span></div>
       </div>
       <div class="bars" role="img" aria-label="Comparación del gasto en 24 meses">
         <div class="bar-row"><span>Botellones, 24 meses</span><div class="track"><i id="b1" class="b-old"></i></div><em id="v1"></em></div>
@@ -449,15 +449,15 @@ a[href*="wa.me"].btn-cta:active,.wa-float:active{transform:scale(.97)}
    var t=meses<1?'menos de 1':(Math.round(meses*10)/10).toString().replace('.',',');
    $('r-pay').textContent=t;$('r-pay-u').textContent=meses<=1?'mes':'meses';
   }else{$('r-pay').textContent='–';$('r-pay-u').textContent=''}
-  $('r-ah').textContent=ahorro>0?fmt.format(Math.round(ahorro/1000)*1000):'Sin ahorro';
+  $('r-ah').textContent=ahorro>0?fmt.format(Math.round(ahorro/1000)*1000):'Sin diferencia a favor';
   var max=Math.max(total24,m,1);
   $('b1').style.width=Math.max(3,total24/max*100)+'%';
   $('b2').style.width=Math.max(3,m/max*100)+'%';
   $('v1').textContent=fmt.format(Math.round(total24/1000)*1000);
   $('v2').textContent=fmt.format(m);
   $('r-msg').textContent=meses<=24
-   ?'Con este consumo, el purificador se paga en menos de dos años y después sigues ahorrando cada mes.'
-   :'Con este precio de botellón el ahorro en plata es pequeño. Aun así ganas agua con respaldo, sin cargar peso y sin depender del repartidor.';
+   ?'Con este consumo, el purificador se paga en menos de dos años y después ya no pagas ese gasto cada mes.'
+   :'Con este precio de botellón la diferencia en plata es pequeña. Aun así ganas agua con respaldo, sin cargar peso y sin depender del repartidor.';
  }
  document.querySelectorAll('input[name=c-how]').forEach(function(r){r.addEventListener('change',function(){price.value=r.value;calc()})});
  [bot,price,model].forEach(function(e){e.addEventListener('input',calc)});
