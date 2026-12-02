@@ -42,6 +42,42 @@
     fbq('track', 'PageView');
   }
 
+  /* ---- Origen del cliente: de dónde llegó la primera vez (utm, red social, Google, directo) ---- */
+  function limpio(x) { return String(x || '').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30); }
+  function paginaCorta() {
+    var p = location.pathname.replace(/index\.html$/, '').replace(/^\/+|\/+$/g, '');
+    return limpio(p.replace(/^blog\//, 'blog-')) || 'landing';
+  }
+  function primerOrigen() {
+    var ft = null;
+    try { ft = JSON.parse(localStorage.getItem('pn_origen') || 'null'); } catch (e) {}
+    if (ft && ft.src) return ft;
+    var q = new URLSearchParams(location.search), host = '';
+    try { host = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
+    if (host === location.hostname.replace(/^www\./, '')) host = '';
+    var src = limpio(q.get('utm_source')) || limpio(host.replace(/\.(com|co|net|org)$/, '')) || 'directo';
+    ft = { src: src, med: limpio(q.get('utm_medium')), camp: limpio(q.get('utm_campaign')), pag: paginaCorta() };
+    try { localStorage.setItem('pn_origen', JSON.stringify(ft)); } catch (e) {}
+    return ft;
+  }
+  var origenCliente = primerOrigen();
+  function textoOrigen() {
+    var o = origenCliente;
+    return o.src + (o.camp ? '/' + o.camp : '') + ' > ' + o.pag + (paginaCorta() !== o.pag ? ' > ' + paginaCorta() : '');
+  }
+  function etiquetaOrigen() { return '[ref: ' + textoOrigen() + ']'; }
+  window.pnOrigen = textoOrigen; /* la landing lo guarda en cada pedido de la hoja */
+  /* Agrega la etiqueta al mensaje de WhatsApp para que Clara y la hoja sepan de dónde salió el cliente */
+  function conEtiqueta(url) {
+    try {
+      var u = new URL(url, location.href);
+      var txt = u.searchParams.get('text') || '';
+      if (txt.indexOf('[ref:') > -1) return url;
+      u.searchParams.set('text', (txt ? txt + '\n\n' : '') + etiquetaOrigen());
+      return u.toString().replace(/\+/g, '%20');
+    } catch (e) { return url; }
+  }
+
   var ruta = location.pathname;
   var page = ruta.indexOf('/blog/') > -1 ? 'blog' : ruta.indexOf('catalogo') > -1 ? 'catalogo' : 'landing';
 
@@ -67,14 +103,14 @@
     var now = Date.now();
     if (now - lastLead < 1500) return;
     lastLead = now;
-    send('generate_lead', 'Lead', { origen: origen, pagina: page, currency: 'COP' }, 'Contact');
+    send('generate_lead', 'Lead', { origen: origen, pagina: page, pagina_ruta: paginaCorta(), fuente_primera: origenCliente.src, campana_primera: origenCliente.camp || '(ninguna)', currency: 'COP' }, 'Contact');
     if (pxOn) fbq('track', 'Lead', { origen: origen });
   }
 
   /* Cualquier enlace a WhatsApp (los botones "Comprar" no cuentan: abren la ventana de pedido) */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
-    if (a) lead('boton_whatsapp');
+    if (a) { a.href = conEtiqueta(a.href); lead('boton_whatsapp'); }
 
     /* Catálogo: agregar al pedido */
     var b = e.target.closest && e.target.closest('[data-add]');
@@ -87,8 +123,9 @@
   /* Formularios que abren WhatsApp con window.open */
   var open0 = window.open;
   window.open = function (url) {
-    if (typeof url === 'string' && url.indexOf('wa.me') > -1) lead('formulario');
-    return open0.apply(window, arguments);
+    var args = arguments;
+    if (typeof url === 'string' && url.indexOf('wa.me') > -1) { lead('formulario'); args = Array.prototype.slice.call(arguments); args[0] = conEtiqueta(url); }
+    return open0.apply(window, args);
   };
 
   /* La lectura del blog también va a Meta, como evento personalizado */
