@@ -104,7 +104,7 @@ a { color: inherit; }
   display: inline-block; font: 700 11px/1 var(--body); letter-spacing: .14em; text-transform: uppercase;
   padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35);
 }
-.copy h1 {
+.copy :is(h1,h2) {
   margin: 18px 0 8px; font: 600 clamp(34px, 5vw, 56px)/1.04 var(--display);
   text-wrap: balance; letter-spacing: -.01em;
 }
@@ -135,12 +135,12 @@ a { color: inherit; }
 .slide .chip, .slide h1, .slide .sub, .slide .facts, .slide .btn-cta { opacity: 0; transform: translateY(18px); }
 .slide .visual img { opacity: 0; transform: translateX(60px) scale(.92); }
 .slide .floor { opacity: 0; transform: scaleX(.6); transition: none; }
-.slide.is-active .chip, .slide.is-active h1, .slide.is-active .sub, .slide.is-active .facts, .slide.is-active .btn-cta {
+.slide.is-active .chip, .slide.is-active :is(h1,h2), .slide.is-active .sub, .slide.is-active .facts, .slide.is-active .btn-cta {
   opacity: 1; transform: none;
   transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
 }
 .slide.is-active .chip { transition-delay: .15s; }
-.slide.is-active h1 { transition-delay: .25s; }
+.slide.is-active :is(h1,h2) { transition-delay: .25s; }
 .slide.is-active .sub { transition-delay: .35s; }
 .slide.is-active .facts { transition-delay: .45s; }
 .slide.is-active .btn-cta { transition-delay: .55s; }
@@ -599,7 +599,7 @@ dialog.pol::backdrop { background: rgba(10,28,23,.62); }
   .hero .arrow, .hero .slide .chip { display: none; }
   .hero .slide .copy { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 420px; margin-inline: auto; }
   .hero .slide .masvendido, .hero .slide .limitada { position: absolute; z-index: 3; left: 12px; top: 12px; margin: 0; padding: 7px 11px; font-size: 10px; }
-  .hero .copy h1 { margin: 8px 0 2px; font-size: clamp(22px, 6.4vw, 28px); line-height: 1.15; }
+  .hero .copy :is(h1,h2) { margin: 8px 0 2px; font-size: clamp(22px, 6.4vw, 28px); line-height: 1.15; }
   .hero .precio-m { display: block; margin: 0 0 12px; font: 700 30px/1.15 var(--display); color: #fff; }
   .hero .slide .copy .btn-add { order: 1; align-self: stretch; justify-content: center; margin: 0; min-height: 50px; font-size: 16px; background: var(--wa); border-color: var(--wa); }
   .hero .slide .copy .btn-add:disabled { background: rgba(255,255,255,.14) !important; border-color: rgba(255,255,255,.5) !important; color: #fff !important; }
@@ -1001,7 +1001,7 @@ body.at-foot .wa-tip { display: none; }
   .slide .facts, .slide .copy .sub { display: none; }
   .visual img { height: min(88vw, 400px); }
   .slide .chip { font-size: 10px; padding: 6px 10px; }
-  .copy h1 { font-size: clamp(26px, 8vw, 34px); margin: 10px 0 14px; }
+  .copy :is(h1,h2) { font-size: clamp(26px, 8vw, 34px); margin: 10px 0 14px; }
   .slide .copy { display: flex; flex-direction: column; align-items: center; }
   .slide .copy .btn-cta, .slide .copy .btn-add { display: inline-flex; padding: 12px 18px; font-size: 15px; }
   .btn-add.hero { margin: 10px 0 0; }
@@ -1009,7 +1009,7 @@ body.at-foot .wa-tip { display: none; }
 }
 @media (min-width: 400px) and (max-width: 640px) {
   .slide .copy { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; justify-items: center; }
-  .slide .copy .chip, .slide .copy h1 { grid-column: 1 / -1; }
+  .slide .copy .chip, .slide .copy :is(h1,h2) { grid-column: 1 / -1; }
   .slide .copy .btn-cta, .slide .copy .btn-add { justify-self: stretch; justify-content: center; margin: 0; }
 }
 @media (min-width: 861px) { .top .mnav, .top .burger { display: none !important; } }
@@ -1274,7 +1274,7 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
     <div class="slide" data-bg="#33454f" data-name="Purificador Acero Inox">
       <div class="copy">
         <span class="chip">Acero inoxidable SS 201</span><span class="masvendido"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>Más vendido</span>
-        <h1>Purificador Acero Inox</h1>
+        <h2>Purificador Acero Inox</h2>
         <p class="precio-m">$680.000</p>
         <p class="sub">Acero inoxidable pulido, con tapa y grifo de acero.</p>
         <ul class="facts">
@@ -1291,7 +1291,7 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
     <div class="slide" data-bg="#0e3b48" data-name="Purificador Masaru Azul Turquesa">
       <div class="copy">
         <span class="chip">Cerámica hecha a mano</span><span class="masvendido"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>Más vendido</span>
-        <h1>Purificador Masaru Azul Turquesa</h1>
+        <h2>Purificador Masaru Azul Turquesa</h2>
         <p class="precio-m">$650.000</p>
         <p class="sub">Cerámica hecha 100 % a mano con relieve de panal, en color azul turquesa.</p>
         <ul class="facts">
@@ -1308,7 +1308,7 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
     <div class="slide" data-bg="#276a78" data-name="Purificador Vidrio Mate">
       <div class="copy">
         <span class="chip">Producto estrella</span>
-        <h1>Purificador Vidrio Mate</h1>
+        <h2>Purificador Vidrio Mate</h2>
         <p class="precio-m">$860.000</p>
         <p class="sub">Edición Especial · 20 L. Vidrio esmerilado con el logo AguaLogic, tapa y llave de acero inoxidable.</p>
         <ul class="facts">
@@ -1324,7 +1324,7 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
     <div class="slide" data-bg="#5b3015" data-name="Purificador Vidrio Ámbar">
       <div class="copy">
         <span class="chip">Vidrio ámbar intenso</span><span class="limitada"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/></svg>Edición limitada</span>
-        <h1>Purificador Vidrio Ámbar</h1>
+        <h2>Purificador Vidrio Ámbar</h2>
         <p class="precio-m">$810.000</p>
         <p class="sub">Vidrio ámbar con las capas filtrantes a la vista y llave de acero inoxidable.</p>
         <ul class="facts">
@@ -1341,7 +1341,7 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
     <div class="slide" data-bg="#17277a" data-name="Purificador Vidrio Luna Azul">
       <div class="copy">
         <span class="chip">Vidrio azul cobalto</span><span class="limitada"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/></svg>Edición limitada</span>
-        <h1>Purificador Vidrio Luna Azul</h1>
+        <h2>Purificador Vidrio Luna Azul</h2>
         <p class="precio-m">$1.250.000</p>
         <p class="sub">Vidrio azul cobalto con tapa y llave de acero inoxidable. El color más intenso de la línea.</p>
         <ul class="facts">
@@ -1525,8 +1525,8 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
           <span class="lit-cm">45 cm</span>
           <figure role="img" aria-label="Grande por dentro: vasija de 8 L arriba y depósito de 12 L abajo">
             <span class="lit-agua" style="-webkit-mask-image:url(fotos/purificador-agualogic-hero-acero-inox.webp?v=3); mask-image:url(fotos/purificador-agualogic-hero-acero-inox.webp?v=3)"></span>
-            <img class="lit-cuerpo" src="fotos/purificador-agualogic-hero-acero-inox.webp?v=3" alt="" loading="lazy">
-            <img class="lit-vasija" src="fotos/vasija-llena.webp" width="520" height="405" alt="" loading="lazy">
+            <img class="lit-cuerpo" src="fotos/purificador-agualogic-hero-acero-inox.webp?v=3" alt="Interior del purificador de acero inoxidable" loading="lazy">
+            <img class="lit-vasija" src="fotos/vasija-llena.webp" width="520" height="405" alt="Vasija de cerámica llena de agua" loading="lazy">
             <span class="lit-gotas" aria-hidden="true"><i></i><i></i><u></u></span>
             <b class="lit-v">8 L</b><b class="lit-d">12 L</b>
           </figure>
@@ -1536,8 +1536,8 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
           <span class="lit-cm">37 cm</span>
           <figure role="img" aria-label="Mediana por dentro: vasija de 2 L arriba y depósito de 6 L abajo">
             <span class="lit-agua" style="-webkit-mask-image:url(fotos/purificador-agualogic-hero-masaru-turquesa.webp?v=3); mask-image:url(fotos/purificador-agualogic-hero-masaru-turquesa.webp?v=3)"></span>
-            <img class="lit-cuerpo" src="fotos/purificador-agualogic-hero-masaru-turquesa.webp?v=3" alt="" loading="lazy">
-            <img class="lit-vasija" src="fotos/vasija-llena.webp" width="520" height="405" alt="" loading="lazy">
+            <img class="lit-cuerpo" src="fotos/purificador-agualogic-hero-masaru-turquesa.webp?v=3" alt="Interior del purificador de cerámica Masaru" loading="lazy">
+            <img class="lit-vasija" src="fotos/vasija-llena.webp" width="520" height="405" alt="Vasija de cerámica llena de agua" loading="lazy">
             <span class="lit-gotas" aria-hidden="true"><i></i><i></i><u></u></span>
             <b class="lit-v">2 L</b><b class="lit-d">6 L</b>
           </figure>
@@ -1547,8 +1547,8 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
           <span class="lit-cm">22 cm</span>
           <figure role="img" aria-label="Mini por dentro: vasija de 2 L arriba y depósito de 3,5 L abajo">
             <span class="lit-agua" style="-webkit-mask-image:url(fotos/purificador-agualogic-hero-mini-negro.webp?v=3); mask-image:url(fotos/purificador-agualogic-hero-mini-negro.webp?v=3)"></span>
-            <img class="lit-cuerpo" src="fotos/purificador-agualogic-hero-mini-negro.webp?v=3" alt="" loading="lazy">
-            <img class="lit-vasija" src="fotos/vasija-llena.webp" width="520" height="405" alt="" loading="lazy">
+            <img class="lit-cuerpo" src="fotos/purificador-agualogic-hero-mini-negro.webp?v=3" alt="Interior del mini purificador de peltre" loading="lazy">
+            <img class="lit-vasija" src="fotos/vasija-llena.webp" width="520" height="405" alt="Vasija de cerámica llena de agua" loading="lazy">
             <span class="lit-gotas" aria-hidden="true"><i></i><i></i><u></u></span>
             <b class="lit-v">2 L</b><b class="lit-d">3,5 L</b>
           </figure>
@@ -1761,7 +1761,7 @@ dialog.conf::backdrop{background:rgba(10,30,26,.65);backdrop-filter:blur(3px)}
 </dialog>
 
 <a class="wa-fab" data-wa="Hola, quiero información sobre los purificadores AguaLogic." target="_blank" rel="noopener" href="#" aria-label="Escríbenos por WhatsApp">
-  <span class="wa-bubble"><img class="wa-av" src="../assets/clara-avatar.png" alt="" width="60" height="60" decoding="async"></span>
+  <span class="wa-bubble"><img class="wa-av" src="../assets/clara-avatar.png" alt="Chat de Pureza Natural" width="60" height="60" decoding="async"></span>
   <span class="wa-tip">¿Te ayudo a elegir tu purificador?</span>
 </a>
 
@@ -3090,7 +3090,7 @@ function enviarRegistro(datos){
 @media (max-width: 640px) {
   .hero .slide { padding: 8px 16px 32px; }
   .hero .slide .visual img { height: min(50vw, 190px); }
-  .hero .slide .copy h1 { margin: 2px 0 0; font-size: 20px; }
+  .hero .slide .copy :is(h1,h2) { margin: 2px 0 0; font-size: 20px; }
   .hero .slide .copy .precio-m { margin: 0 0 6px; font-size: 26px; line-height: 1.15; }
   .hero .slide .copy .btn-add { min-height: 44px; padding-block: 9px; font-size: 15px; }
   .hero .slide .copy .btn-cta { margin: 0; padding: 6px 14px; font-size: 13px; }
