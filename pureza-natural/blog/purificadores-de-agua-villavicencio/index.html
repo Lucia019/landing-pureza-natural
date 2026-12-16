@@ -401,13 +401,15 @@ a[href*="wa.me"].btn-cta:active,.wa-float:active{transform:scale(.97)}
       <div class="kpis">
         <div><small>Gastas hoy</small><b id="r-mes">–</b><span>al mes</span></div>
         <div><small>Se paga en</small><b id="r-pay">–</b><span id="r-pay-u"></span></div>
-        <div><small>Tu ejemplo a 24 meses</small><b id="r-ah">–</b><span>diferencia frente al purificador, sin contar el repuesto</span></div>
+        <div><small>Tu ejemplo a 24 meses</small><b id="r-ah">–</b><span>diferencia a favor, contando un repuesto de la vasija</span></div>
       </div>
       <div class="bars" role="img" aria-label="Comparación del gasto en 24 meses">
         <div class="bar-row"><span>Botellones, 24 meses</span><div class="track"><i id="b1" class="b-old"></i></div><em id="v1"></em></div>
-        <div class="bar-row"><span>Purificador, pago único</span><div class="track"><i id="b2" class="b-new"></i></div><em id="v2"></em></div>
+        <div class="bar-row"><span>Purificador + repuesto</span><div class="track"><i id="b2" class="b-new"></i></div><em id="v2"></em></div>
       </div>
       <p class="fine" id="r-msg"></p>
+      <p style="margin:18px 0 12px;font-weight:700;text-align:center">Escríbeme AHORRO y te digo cuál modelo te conviene.</p>
+      <p style="text-align:center;margin:0"><a id="r-wa" href="https://wa.me/573053529366?text=AHORRO" target="_blank" rel="noopener" style="display:inline-block;background:#C66F45;color:#fff;font-weight:700;padding:12px 28px;border-radius:99px;text-decoration:none">WhatsApp AHORRO</a></p>
     </div>
   </section>
   <noscript><p>Con 2 botellones por semana, una marca comercial a $17.000 cuesta unos $150.000 al mes y el purificador de vidrio se paga en unos 5 a 6 meses.</p></noscript>
@@ -557,10 +559,10 @@ a[href*="wa.me"].btn-cta:active,.wa-float:active{transform:scale(.97)}
   </div>
 
   <aside class="sigue" style="background:#174C46;color:#fff;text-align:center;padding:26px 22px;border-radius:14px;margin:40px 0 0">
-    <p style="max-width:62ch;margin:0 auto 16px;color:#fff;font-weight:600">¿Te sirvió esta guía? Síguenos en Instagram @purezanatural.agua, ahí subimos el video de la vasija de barro sucia después de 1 mes y el video 360° del purificador. Y si quieres tu cálculo, escríbenos AHORRO por WhatsApp al 305 352 9366</p>
+    <p style="max-width:62ch;margin:0 auto 16px;color:#fff;font-weight:600">¿Te sirvió esta guía? Escríbenos AHORRO por WhatsApp al 305 352 9366 y te ayudamos a elegir tu modelo. También estamos en Instagram: @purezanatural.agua</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-      <a href="https://www.instagram.com/purezanatural.agua/" target="_blank" rel="noopener" style="display:inline-block;padding:10px 20px;border-radius:99px;font-weight:600;font-size:.92rem;text-decoration:none;background:#fff;color:#174C46;">Seguir en Instagram</a>
       <a href="https://wa.me/573053529366?text=AHORRO" target="_blank" rel="noopener" style="display:inline-block;padding:10px 20px;border-radius:99px;font-weight:600;font-size:.92rem;text-decoration:none;background:#C66F45;color:#fff;">WhatsApp AHORRO</a>
+      <a href="https://www.instagram.com/purezanatural.agua/" target="_blank" rel="noopener" style="display:inline-block;padding:10px 20px;border-radius:99px;font-weight:600;font-size:.92rem;text-decoration:none;background:#fff;color:#174C46;">Seguir en Instagram</a>
     </div>
   </aside>
   </article>
@@ -597,21 +599,23 @@ a[href*="wa.me"].btn-cta:active,.wa-float:active{transform:scale(.97)}
  var $=function(i){return document.getElementById(i)};
  var fmt=new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0});
  var bot=$('c-bot'),price=$('c-price'),model=$('c-model');
+ function mes0(n,p){return n*52/12*p}
  function calc(){
   var n=+bot.value,p=Math.max(0,+price.value||0),m=+model.value;
   $('o-bot').textContent=n;
-  var mes=n*52/12*p, total24=mes*24, ahorro=total24-m, meses=mes>0?m/mes:Infinity;
+  var r=m===380000?125000:185000, neto=mes0(n,p)-r/24, mes=mes0(n,p), total24=mes*24, ahorro=total24-m-r, meses=neto>0?m/neto:Infinity;
   $('r-mes').textContent=fmt.format(Math.round(mes/1000)*1000);
   if(isFinite(meses)){
    var t=meses<1?'menos de 1':(Math.round(meses*10)/10).toString().replace('.',',');
    $('r-pay').textContent=t;$('r-pay-u').textContent=meses<=1?'mes':'meses';
   }else{$('r-pay').textContent='–';$('r-pay-u').textContent=''}
   $('r-ah').textContent=ahorro>0?fmt.format(Math.round(ahorro/1000)*1000):'Sin diferencia a favor';
-  var max=Math.max(total24,m,1);
+  var max=Math.max(total24,m+r,1);
   $('b1').style.width=Math.max(3,total24/max*100)+'%';
-  $('b2').style.width=Math.max(3,m/max*100)+'%';
+  $('b2').style.width=Math.max(3,(m+r)/max*100)+'%';
   $('v1').textContent=fmt.format(Math.round(total24/1000)*1000);
-  $('v2').textContent=fmt.format(m);
+  $('v2').textContent=fmt.format(m+r);
+  $('r-wa').href='https://wa.me/573053529366?text='+encodeURIComponent('AHORRO. Gasto '+fmt.format(Math.round(mes/1000)*1000)+' al mes en botellones. ¿Qué modelo me conviene?');
   $('r-msg').textContent=meses<=24
    ?'Con este consumo, el purificador se paga en menos de dos años y después ya no pagas ese gasto cada mes.'
    :'Con este precio de botellón la diferencia en plata es pequeña. Aun así ganas agua con respaldo, sin cargar peso y sin depender del repartidor.';
