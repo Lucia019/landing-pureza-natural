@@ -73,6 +73,10 @@ h2{font-size:24px;font-weight:800;margin:22px 0 4px;color:#fff}
 #sig{flex:1;background:#C6F24E;color:#0B2B3A}
 #atras{background:#fff;color:#0B2B3A}
 #otra{width:100%;margin-top:14px;background:#fff;color:#0B2B3A}
+.ver:after{content:"Ver medidas y litros"}
+[open] .ver:after{content:"▲ Reducir imagen"}
+.card .menos{width:100%;margin-top:10px;padding:13px;border:2px solid #0E7C86;border-radius:999px;background:#fff;color:#0E5A52;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
+.card details:not([open])~.menos{display:none}
 </style>
 </head>
 <body>
@@ -151,7 +155,8 @@ function paso(card,p){
   card.querySelectorAll('.pasos button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===+p));
   card.dataset.t=Date.now();
 }
-$('modelos').addEventListener('click',e=>{const b=e.target.closest('.pasos button');if(b){const c=b.closest('.card');paso(c,b.dataset.p);c.dataset.manual=1}});
+$('modelos').addEventListener('click',e=>{const m=e.target.closest('.menos');if(m){const c=m.closest('.card');c.querySelector('details').open=false;c.scrollIntoView({block:'start'});return}
+  const b=e.target.closest('.pasos button');if(b){const c=b.closest('.card');paso(c,b.dataset.p);c.dataset.manual=1}});
 setInterval(()=>document.querySelectorAll('.card details[open]').forEach(d=>{const c=d.closest('.card');if(!c.dataset.manual&&Date.now()-(c.dataset.t||0)>=3500)paso(c,+c.querySelector('.sim svg').dataset.p%4+1)}),500);
 function calc(){
   const cocina=document.querySelector('[name=c]:checked').value==='1';
@@ -169,7 +174,7 @@ function calc(){
     const msg=`Hola, quiero el ${nombre} de ${total}`;
     const [alto,diam,peso]=F[nombre],[,vas,dep]=D[k];
     const filas=[['Tamaño total',total],['Peso aprox.',peso]].filter(f=>f[1]);
-    d.innerHTML=`<details name="modelo"><summary><img src="${src}" alt="Purificador ${nombre}"><div><b>${nombre}</b><span class="ver">Ver medidas y litros</span></div></summary>${sim(vas,dep,nombre,src,alto,diam)}<dl>${filas.map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('')}</dl></details><a target="_blank" rel="noopener" href="https://wa.me/573053529366?text=${encodeURIComponent(msg)}">Quiero el ${nombre}</a>`;
+    d.innerHTML=`<details name="modelo"><summary><img src="${src}" alt="Purificador ${nombre}"><div><b>${nombre}</b><span class="ver"></span></div></summary>${sim(vas,dep,nombre,src,alto,diam)}<dl>${filas.map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('')}</dl></details><button type="button" class="menos">▲ Reducir imagen y ver otros</button><a target="_blank" rel="noopener" href="https://wa.me/573053529366?text=${encodeURIComponent(msg)}">Quiero el ${nombre}</a>`;
     return d}));
   $('modelos').querySelector('details').open=true;
 }
