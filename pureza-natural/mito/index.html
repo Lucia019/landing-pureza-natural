@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>¿Cuánto sabes de tu agua?</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;min-height:100vh;background:linear-gradient(160deg,#0A9AA6,#0E7C86 55%,#0B2B3A) #0E7C86;color:#fff;display:flex;justify-content:center;padding:20px 16px}
+body.ok{background:#0B6B4F}body.no{background:#8A2F3B}
+main{width:100%;max-width:420px;text-align:center;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.top{font-weight:600;font-size:14px;opacity:.85}
+h1{font-size:34px;font-weight:800;line-height:1.15}h2{font-size:28px;font-weight:800;line-height:1.2}
+p{font-size:17px;line-height:1.45}
+button,a.btn{font:800 20px Inter,system-ui,sans-serif;border:0;border-radius:18px;padding:18px;cursor:pointer;width:100%;background:#C6F24E;color:#0B2B3A;text-decoration:none;display:block}
+.duo{display:flex;gap:12px}.duo button+button{background:#fff}
+.card{background:#fff;color:#0B2B3A;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.big{font-size:54px;font-weight:800;color:#0E7C86;line-height:1.05}
+small{font-size:13px;opacity:.8;line-height:1.4;display:block}
+svg{width:130px;margin:0 auto}
+.wave{animation:w 3s ease-in-out infinite alternate}@keyframes w{to{transform:translateY(-6px)}}
+button.link{background:none;color:#fff;font-size:15px;text-decoration:underline;padding:8px}
+.foto{width:100%;height:36vh;min-height:220px;object-fit:cover;border-radius:22px;display:block}
+</style></head><body><main id="m"></main>
+<script>
+const Q=[["Si el agua se ve clara, se puede tomar", false, "12", "E. coli por 100 mL. El máximo es 0.", "Una muestra de pozo en Santa Marta (2021) pasaba en color: 10, con máximo de 15. Y tenía E. coli."], ["Si sabe a cloro, está mala", false, "0,3 a 2,0", "mg/L de cloro acepta la norma en la red.", "El sabor a cloro por sí solo no dice que el agua esté mala."], ["El purificador por gravedad retiene el cloro", true, "<0,05", "mg/L de cloro después de purificar.", "En la prueba de 2024, el agua preparada entró con 1,50 mg/L."], ["El agua ya purificada puede quedar destapada", false, "Tápala", "Queda casi sin cloro que la proteja.", "Guárdala tapada y sirve con recipientes limpios."], ["Si el agua sabe salobre, hay que analizarla", true, "44", "coliformes por 100 mL. El máximo es 0.", "El pozo salobre de Santa Marta (2021) también pasaba el máximo de hierro y manganeso."]];let i=0,s=0;const m=document.getElementById('m'),b=document.body;
+const vaso='<svg viewBox="0 0 120 150" aria-hidden="true"><clipPath id="c"><path d="M16 10h88l-10 130H26z"/></clipPath><g clip-path="url(#c)"><rect class="wave" y="48" width="120" height="120" fill="#9fe3ee" opacity=".85"/></g><path d="M16 10h88l-10 130H26z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>';
+function view(h){m.innerHTML=h;scrollTo(0,0)}
+function start(){i=0;s=0;b.className='';view(`<div class="top">Pureza Natural · Villavicencio</div><h1>¿Cuánto sabes de tu agua?</h1><img class="foto" style="object-position:50% 70%" src="portada.jpg" alt="Sirviendo un vaso desde el purificador"><p>5 frases sobre tu agua. Di si son mito o verdad.</p><button onclick="ask()">Empezar el reto</button>`)}
+function ask(){b.className='';view(`<div class="top">Pregunta ${i+1} de ${Q.length}</div><img class="foto" style="object-position:50% ${[45,45,60,35,70][i]}%" src="q${i}.jpg" alt=""><h2>«${Q[i][0]}»</h2><div class="duo"><button onclick="ans(false)">Mito</button><button onclick="ans(true)">Verdad</button></div>`)}
+function ans(v){const q=Q[i],ok=v===q[1];if(ok)s++;b.className=ok?'ok':'no';
+view(`<div class="top">Pregunta ${i+1} de ${Q.length}</div><h2>${ok?'Acertaste':'No era así'}. Es ${q[1]?'verdad':'mito'}.</h2><div class="card"><div class="big">${q[2].replace('<','&lt;')}</div><p><b>${q[3]}</b></p><p>${q[4]}</p>${[0,2,4].includes(i)?"<small>Resultado de la muestra analizada</small>":""}</div><button onclick="next()">${i<Q.length-1?'Siguiente':'Ver mi puntaje'}</button>`)}
+function next(){i++;i<Q.length?ask():end()}
+function end(){b.className='';const t=encodeURIComponent(`Hola, hice el reto del agua y saqué ${s} de ${Q.length}. Quiero saber qué purificador me sirve.`);
+view(`<div class="top">Tu puntaje</div><h1>${s} de ${Q.length}</h1><img class="foto" style="object-position:50% 65%" src="fin.jpg" alt="Vaso llenándose en el purificador"><p>El agua no se revisa solo a ojo. Cuéntanos cuántos son en casa y de dónde viene tu agua.</p><a class="btn" href="https://wa.me/573053529366?text=${t}" target="_blank" rel="noopener">Quiero saber cuál me sirve</a><button class="link" onclick="start()">Jugar otra vez</button><small>Cifras de laboratorio: resultado de las muestras analizadas (Universidad del Magdalena 2021 y Universidad Nacional 2024, algunas con agua preparada). No describen el agua de tu casa. Límites: Resolución 2115 de 2007.</small>`)}
+start();
+</script></body></html>
