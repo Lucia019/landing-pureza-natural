@@ -1515,7 +1515,7 @@ html.pn-pocas .pn-ultimas{display:inline-block}
   <div class="row"><button class="btn" type="button" id="cookieOk">Entendido</button><a href="privacidad.html#cookies">Más información</a></div>
 </section>
 
-<aside aria-label="Contacto rápido"><a class="wa wa-link" href="#pedir" aria-label="Comprar mi purificador ahora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span class="wa-t"><b>$810.000</b><small>Envío gratis en Villavicencio urbano</small></span><span class="wa-b">Comprar ahora</span></a><a class="wa-chat" href="#" target="_blank" rel="noopener" aria-label="Chatea con nosotros por WhatsApp" title="Chatea con nosotros por WhatsApp"><span class="wa-chat-t"><i class="wa-dot"></i><span id="waTxt">Chatea con nosotros</span></span><i class="wa-dot wa-dot-b"></i><img class="wa-av" src="assets/clara-avatar.png" alt="Chat de Pureza Natural" width="54" height="54" decoding="async"></a></aside>
+<aside class="pn-bar" aria-label="Comprar o escribir por WhatsApp"><a class="wa wa-link" href="#pedir" aria-label="Comprar mi purificador ahora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span class="wa-t"><b>$810.000</b><small>Envío gratis en Villavicencio urbano</small></span><span class="wa-b">Comprar ahora</span></a><a class="pn-bar-wa" href="https://wa.me/573053529366" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span>WhatsApp</span></a><a class="wa-chat" href="#" target="_blank" rel="noopener" aria-label="Chatea con nosotros por WhatsApp" title="Chatea con nosotros por WhatsApp"><span class="wa-chat-t"><i class="wa-dot"></i><span id="waTxt">Chatea con nosotros</span></span><i class="wa-dot wa-dot-b"></i><img class="wa-av" src="assets/clara-avatar.png" alt="Chat de Pureza Natural" width="54" height="54" decoding="async"></a></aside>
 
 <script>
 (function(){
@@ -1551,7 +1551,7 @@ document.querySelectorAll('a.wa-q').forEach(function(a){ a.href = waURL(); });
   function pinta(){ var b=bogota(), r=b.d===0?[480,780]:b.d===6?[450,1020]:[450,1080], on=b.m>=r[0]&&b.m<r[1]; c.classList.toggle('on-line',on); t.textContent=on?'En línea · Chatea con nosotros':'Escríbenos, te respondemos pronto'; }
   pinta(); setInterval(pinta,60000);
 })();
-document.querySelectorAll('a.wa-chat').forEach(function(a){ a.href = waURL('Hola Pureza Natural, tengo una duda sobre el purificador.'); });
+document.querySelectorAll('a.wa-chat,a.pn-bar-wa').forEach(function(a){ a.href = waURL('Hola Pureza Natural, tengo una duda sobre el purificador.'); });
 
 var clamp = function(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); };
 var smoothstep = function(p, e0, e1){ var t = clamp((p - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
@@ -2535,8 +2535,10 @@ document.getElementById('fEdit').addEventListener('click', function(){
 (function(){
  var wa=document.querySelector('.wa'),fin=document.getElementById('pedir'),ft=document.querySelector('.ft');
  if(wa&&'IntersectionObserver' in window){
-  var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id||'ft']=e.isIntersecting});wa.classList.toggle('hide',!!(vis.pedir||vis.ft))},{threshold:.15});
-  if(fin)io.observe(fin); if(ft){ft.id=ft.id||'ft';io.observe(ft)}
+  var bar=document.querySelector('.pn-bar')||wa;
+  /* En móvil la barra sigue en toda la página; solo se esconde mientras el cierre (#pedir) está en pantalla, que ya tiene su botón */
+  var io=new IntersectionObserver(function(es){var v=es[0].isIntersecting;bar.classList.toggle('hide',v);wa.classList.toggle('hide',v)},{threshold:.15});
+  if(fin)io.observe(fin);
  }
  var ck=document.getElementById('cookie'),ok=document.getElementById('cookieOk'),done=false;
  window.addEventListener('scroll',function(){if(done||!ck||!ck.classList.contains('show'))return;if(scrollY>500){done=true;ok.click()}},{passive:true});
@@ -2702,12 +2704,36 @@ document.getElementById('fEdit').addEventListener('click', function(){
   .ring{display:none}
   .cookie-on .wa-chat,.en-portada .wa-chat{display:none!important}
   .cookie{left:10px;right:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
-  body:has(.wa.on) .cookie{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+  body:has(.pn-bar) .cookie{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
   .calc .calc-in,.calc .calc-out{padding:18px 16px}
   .calc .calc-out .pair{grid-template-columns:1fr 1fr;gap:10px}
   .calc .calc-out .mid{font-size:1.15rem}
   .calc .calc-out .big{font-size:2.3rem}
 }
+
+/* Barra fija de compra en móvil: Comprar ahora + WhatsApp, visible en toda la landing */
+.pn-bar-wa{display:none}
+@media (max-width:820px){
+ .pn-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#0f3a35;box-shadow:0 -10px 30px -12px rgba(15,58,53,.6);transition:transform .45s var(--ease-out),opacity .45s var(--ease-out)}
+ .pn-bar.hide{transform:translateY(110%);opacity:0;pointer-events:none}
+ .pn-bar .wa,.pn-bar .wa.on,.pn-bar .wa.hide{position:static;flex:1 1 auto;min-width:0;padding:0;background:transparent;box-shadow:none;transform:none;opacity:1;pointer-events:auto}
+ .pn-bar .wa:hover{background:transparent}
+ .pn-bar .wa,.pn-bar .wa *{text-decoration:none}
+ .pn-bar{border-top:1px solid rgba(227,238,234,.14)}
+ .pn-bar .wa-t{min-width:0}
+ .pn-bar .wa-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .pn-bar .wa-b{font-family:var(--display);letter-spacing:.01em}
+ .pn-bar-wa{order:2;flex:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 14px;border-radius:14px;border:1.5px solid rgba(227,238,234,.55);color:#fff;text-decoration:none;font-family:var(--display);font-weight:700;font-size:.92rem;-webkit-tap-highlight-color:transparent}
+ .pn-bar-wa svg{width:20px;height:20px;fill:currentColor}
+ .pn-bar-wa:active{transform:scale(.95)}
+ .pn-bar .wa{order:1}
+ .wa-chat{display:none!important}
+ .hero-buy .btn{display:none}
+ .hero-buy{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+ .cookie{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+ .cookie-on .hero-buy{bottom:calc(var(--ch,64px) + 88px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (max-width:400px){.pn-bar{gap:8px;padding-left:10px;padding-right:10px}.pn-bar-wa{padding:0 12px}.pn-bar-wa span{display:none}.pn-bar .wa-t b{font-size:1.15rem}.pn-bar .wa-b{padding:0 14px}}
 </style>
 <script>if(window.ResizeObserver){var ck=document.getElementById("cookie");new ResizeObserver(function(){document.body.style.setProperty("--ch",ck.offsetHeight+"px")}).observe(ck)}var hb=document.querySelector(".hero-buy");if(hb&&window.IntersectionObserver){new IntersectionObserver(function(e){document.body.classList.toggle("en-portada",e[0].isIntersecting)}).observe(hb)}</script></body>
 </html>
